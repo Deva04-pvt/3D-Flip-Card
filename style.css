@@ -1,0 +1,134 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* --- Basic Body Styling --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+    margin: 0;
+}
+
+/* --- Flip Card Container --- */
+/* Establishes the 3D space for the flip effect */
+.flip-card {
+    background-color: transparent;
+    width: 320px;
+    height: 450px;
+    border-radius: 15px;
+    /* perspective: Creates the 3D depth. A lower value results in a more
+      extreme, distorted effect. 1000px is a standard, natural-looking value.
+    */
+    perspective: 1000px;
+}
+
+/* --- Inner Flipper --- */
+/* This element performs the actual 180-degree rotation */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    /* transition: Applies the smooth animation to the transform property */
+    transition: transform 0.6s ease;
+    /*
+      transform-style: preserve-3d;
+      This crucial property ensures that the child elements (front and back faces)
+      are positioned in the same 3D space, rather than being flattened onto
+      the plane of their parent.
+    */
+    transform-style: preserve-3d;
+}
+
+/* --- Hover Effect --- */
+/* When the .flip-card is hovered, rotate the .flip-card-inner 180 degrees on the Y-axis */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* --- Front and Back Face Styling (Common) --- */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    /*
+      backface-visibility: hidden;
+      Hides the back of the element when it is facing away from the viewer.
+      This prevents the "mirrored" text from showing during the flip.
+    */
+    -webkit-backface-visibility: hidden; /* For Safari */
+    backface-visibility: hidden;
+}
+
+/* --- Front Face Specifics --- */
+.flip-card-front {
+    background: linear-gradient(45deg, #0077b6, #00b4d8);
+    color: white;
+}
+
+.flip-card-front img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.flip-card-front h3 {
+    margin: 10px 0 5px;
+    font-size: 1.5rem;
+}
+
+.flip-card-front p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ade8f4;
+}
+
+/* --- Back Face Specifics --- */
+.flip-card-back {
+    background: #ffffff;
+    color: #333;
+    /* The back face needs to be pre-rotated to be hidden initially */
+    transform: rotateY(180deg);
+}
+
+.flip-card-back h3 {
+    margin: 0 0 15px;
+    font-size: 1.5rem;
+    color: #0077b6;
+}
+
+.flip-card-back p {
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 0 10px;
+}
+
+.flip-card-back .btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #0077b6;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.flip-card-back .btn:hover {
+    background-color: #005a8d;
+    transform: scale(1.05);
+}
